@@ -1,0 +1,53 @@
+@model BacSi
+@{
+    ViewData["Title"] = Model.HoTen;
+}
+
+<section class="bc-hero bc-hero-sm">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb bc-breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="KhamChuaBenh" asp-action="BacSiKhamRang">Bác sĩ khám răng</a></li>
+                <li class="breadcrumb-item active">@Model.HoTen</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 text-center mb-4">
+                <div class="bc-avatar bc-avatar-lg mx-auto" data-name="@Model.HoTen"></div>
+                @if (!string.IsNullOrEmpty(Model.HocVi))
+                {
+                    <span class="badge bg-bc-primary mt-2">@Model.HocVi</span>
+                }
+            </div>
+            <div class="col-lg-8">
+                <h1 class="bc-page-title h2">@Model.HoTen</h1>
+                @if (Model.ChuyenKhoa != null)
+                {
+                    <p class="text-muted"><i class="bi bi-heart-pulse"></i> @Model.ChuyenKhoa.Ten</p>
+                }
+                @if (Model.CoSoYTe != null)
+                {
+                    <p><i class="bi bi-hospital"></i> <strong>@Model.CoSoYTe.Ten</strong></p>
+                }
+                @if (!string.IsNullOrEmpty(Model.DoTuoiKham))
+                {
+                    <p><i class="bi bi-people"></i> Độ tuổi khám: @Model.DoTuoiKham</p>
+                }
+                <hr />
+                <h5>Giới thiệu</h5>
+                <p>@Model.MoTa</p>
+                <div class="mt-4">
+                    <a asp-controller="LichHen" asp-action="DatLich" asp-route-bacSiId="@Model.Id" class="btn btn-bc-primary btn-lg">
+                        <i class="bi bi-calendar-plus"></i> Đặt lịch khám
+                    </a>
+                    <a asp-controller="KhamChuaBenh" asp-action="BacSiKhamRang" class="btn btn-outline-bc btn-lg ms-2">Quay lại</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

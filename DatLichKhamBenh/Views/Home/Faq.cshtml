@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "Câu hỏi thường gặp";
+}
+
+<section class="bc-hero bc-hero-sm">
+    <div class="container">
+        <h1 class="bc-page-title h3">Câu hỏi thường gặp</h1>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container col-lg-8">
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                        Làm sao để đặt lịch khám trên BookingCare?
+                    </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Chọn bác sĩ hoặc cơ sở y tế, nhấn "Đặt lịch", điền thông tin và chọn ngày giờ khám phù hợp.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                        Tôi có thể hủy hoặc đổi lịch không?
+                    </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Vui lòng gọi hotline 024-7301-2468 hoặc email support@bookingcare.vn để được hỗ trợ đổi/hủy lịch.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                        Đặt lịch có mất phí không?
+                    </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Đặt lịch trên nền tảng BookingCare là miễn phí. Chi phí khám sẽ thanh toán tại cơ sở y tế.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a asp-controller="KhamChuaBenh" asp-action="BacSiKhamRang" class="btn btn-outline-bc">Quay lại danh sách bác sĩ</a>
+        </div>
+    </div>
+</section>

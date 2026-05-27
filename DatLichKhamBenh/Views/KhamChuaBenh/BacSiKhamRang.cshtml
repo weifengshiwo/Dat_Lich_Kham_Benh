@@ -1,0 +1,82 @@
+@model BacSiKhamRangViewModel
+@{
+    ViewData["Title"] = "Đặt khám dễ dàng cùng BookingCare";
+    ViewBag.TuKhoa = Model.TuKhoaTimKiem;
+}
+
+<section class="bc-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb bc-breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="KhamChuaBenh" asp-action="BacSiKhamRang">Đặt khám dễ dàng cùng BookingCare</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.ChuyenKhoa.Ten</li>
+            </ol>
+        </nav>
+        <h1 class="bc-page-title">Đặt khám dễ dàng cùng BookingCare</h1>
+        <p class="bc-page-intro">
+            Sau đây là một số bác sĩ giỏi (hoặc đơn vị uy tín) chuyên <strong>@Model.ChuyenKhoa.Ten</strong>.
+            Bệnh nhân có thể đặt lịch trước tại đây để đi khám và điều trị hiệu quả.
+        </p>
+    </div>
+</section>
+
+<section class="bc-content py-4">
+    <div class="container">
+        @if (!string.IsNullOrWhiteSpace(Model.TuKhoaTimKiem))
+        {
+            <div class="alert alert-info d-flex align-items-center justify-content-between">
+                <span>Kết quả tìm kiếm cho: <strong>"@Model.TuKhoaTimKiem"</strong></span>
+                <a asp-action="BacSiKhamRang" class="btn btn-sm btn-outline-secondary">Xóa bộ lọc</a>
+            </div>
+        }
+
+        @if (Model.CoSoYTes.Any())
+        {
+            <h2 class="bc-section-title mb-4">Cơ sở y tế</h2>
+            <div class="row g-4 mb-5">
+                @foreach (var coSo in Model.CoSoYTes)
+                {
+                    <partial name="_ClinicCard" model="coSo" />
+                }
+            </div>
+        }
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="bc-section-title mb-0">Bác sĩ (@Model.BacSis.Count)</h2>
+            <div class="bc-ajax-search-wrap">
+                <input type="text" id="ajaxTimKiem" class="form-control form-control-sm" placeholder="Tìm nhanh (Ajax)..." style="max-width:220px" />
+            </div>
+        </div>
+
+        <div id="danhSachBacSi" class="row g-4">
+            @foreach (var bacSi in Model.BacSis)
+            {
+                <partial name="_DoctorCard" model="bacSi" />
+            }
+        </div>
+
+        @if (!Model.BacSis.Any())
+        {
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-search display-4"></i>
+                <p class="mt-3">Không tìm thấy bác sĩ phù hợp.</p>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="bc-faq-cta py-5">
+    <div class="container text-center">
+        <h3>Cần tìm hiểu thêm?</h3>
+        <p class="text-muted">Xem câu hỏi thường gặp hoặc liên hệ hotline hỗ trợ.</p>
+        <a asp-controller="Home" asp-action="Faq" class="btn btn-bc-primary">Xem câu hỏi thường gặp</a>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+    $(function () {
+        BookingCare.initAjaxSearch('#ajaxTimKiem', '#danhSachBacSi');
+    });
+</script>
+}

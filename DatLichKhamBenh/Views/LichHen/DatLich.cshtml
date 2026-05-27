@@ -1,0 +1,87 @@
+@model LichHen
+@{
+    ViewData["Title"] = "Đặt lịch khám";
+}
+
+<section class="bc-hero bc-hero-sm">
+    <div class="container">
+        <h1 class="bc-page-title h3">Đặt lịch khám bệnh</h1>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="bc-card p-4">
+                    <form asp-action="DatLich" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="BacSiId" class="form-label"></label>
+                            <select asp-for="BacSiId" class="form-select" asp-items="ViewBag.BacSiId">
+                                <option value="">-- Chọn bác sĩ --</option>
+                            </select>
+                            <span asp-validation-for="BacSiId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="HoTenBenhNhan" class="form-label"></label>
+                            <input asp-for="HoTenBenhNhan" class="form-control" />
+                            <span asp-validation-for="HoTenBenhNhan" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="SoDienThoai" class="form-label"></label>
+                                <input asp-for="SoDienThoai" class="form-control" />
+                                <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Email" class="form-label"></label>
+                                <input asp-for="Email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="NgayKham" class="form-label"></label>
+                                <input asp-for="NgayKham" type="date" class="form-control" />
+                                <span asp-validation-for="NgayKham" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="GioKham" class="form-label"></label>
+                                <select asp-for="GioKham" class="form-select">
+                                    <option value="">-- Chọn giờ --</option>
+                                    <option>07:30</option>
+                                    <option>08:00</option>
+                                    <option>09:00</option>
+                                    <option>10:00</option>
+                                    <option>14:00</option>
+                                    <option>15:00</option>
+                                    <option>16:00</option>
+                                    <option>17:00</option>
+                                </select>
+                                <span asp-validation-for="GioKham" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="GhiChu" class="form-label"></label>
+                            <textarea asp-for="GhiChu" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-bc-primary w-100">
+                            <i class="bi bi-check-circle"></i> Xác nhận đặt lịch
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

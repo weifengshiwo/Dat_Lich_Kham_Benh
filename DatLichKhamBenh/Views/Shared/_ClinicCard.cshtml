@@ -1,0 +1,24 @@
+@model CoSoYTe
+
+<div class="col-md-6">
+    <div class="bc-card bc-card-clinic h-100">
+        <div class="row g-0">
+            <div class="col-4 bc-clinic-img">
+                <div class="bc-clinic-placeholder">
+                    <i class="bi bi-building"></i>
+                </div>
+            </div>
+            <div class="col-8">
+                <div class="bc-card-body">
+                    <h5 class="bc-card-title">@Model.Ten</h5>
+                    <p class="bc-card-desc">@(Model.MoTa?.Length > 200 ? Model.MoTa.Substring(0, 200) + "..." : Model.MoTa)</p>
+                    @if (!string.IsNullOrEmpty(Model.DiaChi))
+                    {
+                        <p class="small text-muted mb-2"><i class="bi bi-pin-map"></i> @Model.DiaChi</p>
+                    }
+                    <a href="#" class="btn btn-outline-bc btn-sm">Xem thêm</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

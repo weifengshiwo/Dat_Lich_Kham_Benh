@@ -1,0 +1,34 @@
+@model BacSi
+
+<div class="col-md-6 col-lg-4">
+    <div class="bc-card bc-card-doctor h-100">
+        <div class="bc-card-img-wrap">
+            <div class="bc-avatar" data-name="@Model.HoTen">
+                @if (!string.IsNullOrEmpty(Model.HocVi))
+                {
+                    <span class="bc-badge-hocvi">@Model.HocVi</span>
+                }
+            </div>
+        </div>
+        <div class="bc-card-body">
+            <h5 class="bc-card-title">
+                <a asp-controller="BacSi" asp-action="ChiTiet" asp-route-id="@Model.Id">@Model.HoTen</a>
+            </h5>
+            @if (Model.CoSoYTe != null)
+            {
+                <p class="bc-card-clinic small text-muted mb-2">
+                    <i class="bi bi-geo-alt"></i> @Model.CoSoYTe.Ten
+                </p>
+            }
+            <p class="bc-card-desc">@(Model.MoTa?.Length > 150 ? Model.MoTa.Substring(0, 150) + "..." : Model.MoTa)</p>
+            @if (!string.IsNullOrEmpty(Model.DoTuoiKham))
+            {
+                <p class="bc-card-age small"><i class="bi bi-people"></i> @Model.DoTuoiKham</p>
+            }
+            <div class="bc-card-actions">
+                <a asp-controller="BacSi" asp-action="ChiTiet" asp-route-id="@Model.Id" class="btn btn-outline-bc btn-sm">Xem thêm</a>
+                <a asp-controller="LichHen" asp-action="DatLich" asp-route-bacSiId="@Model.Id" class="btn btn-bc-primary btn-sm">Đặt lịch</a>
+            </div>
+        </div>
+    </div>
+</div>
