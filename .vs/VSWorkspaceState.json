@@ -1,8 +1,12 @@
 {
   "ExpandedNodes": [
     "",
-    "\\DatLichKhamBenh"
+    "\\DatLichKhamBenh",
+    "\\DatLichKhamBenh\\Controllers",
+    "\\DatLichKhamBenh\\Data",
+    "\\DatLichKhamBenh\\Models",
+    "\\DatLichKhamBenh\\Properties"
   ],
-  "SelectedNode": "\\DatLichKhamBenh\\Program.cs",
+  "SelectedNode": "\\DatLichKhamBenh\\appsettings.Development.json",
   "PreviewInSolutionExplorer": false
 }

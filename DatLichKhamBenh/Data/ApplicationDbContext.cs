@@ -14,6 +14,8 @@ public class ApplicationDbContext : DbContext
     public DbSet<CoSoYTe> CoSoYTes => Set<CoSoYTe>();
     public DbSet<BacSi> BacSis => Set<BacSi>();
     public DbSet<LichHen> LichHens => Set<LichHen>();
+    public DbSet<ThanhToan> ThanhToans => Set<ThanhToan>();
+    public DbSet<TinNhanHoTro> TinNhanHoTros => Set<TinNhanHoTro>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -36,5 +38,29 @@ public class ApplicationDbContext : DbContext
             .WithMany(b => b.LichHens)
             .HasForeignKey(l => l.BacSiId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<LichHen>()
+            .HasOne(l => l.CoSoYTe)
+            .WithMany()
+            .HasForeignKey(l => l.CoSoYTeId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<LichHen>()
+            .Property(l => l.TongTien)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<ThanhToan>()
+            .Property(t => t.SoTien)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<ThanhToan>()
+            .HasOne(t => t.LichHen)
+            .WithMany(l => l.ThanhToans)
+            .HasForeignKey(t => t.LichHenId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<LichHen>()
+            .HasIndex(l => new { l.BacSiId, l.NgayKham, l.GioKham })
+            .IsUnique();
     }
 }

@@ -1,5 +1,6 @@
 using DatLichKhamBenh.Data;
 using DatLichKhamBenh.Models;
+using DatLichKhamBenh.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -8,6 +9,7 @@ namespace DatLichKhamBenh.Controllers;
 
 public class LichHenController : Controller
 {
+    private static readonly string[] KhungGioMacDinh = ["07:30", "08:00", "09:00", "10:00", "14:00", "15:00", "16:00", "17:00"];
     private readonly ApplicationDbContext _context;
 
     public LichHenController(ApplicationDbContext context)
@@ -19,6 +21,8 @@ public class LichHenController : Controller
     {
         var lichHens = await _context.LichHens
             .Include(l => l.BacSi)
+            .Include(l => l.CoSoYTe)
+            .Include(l => l.ThanhToans)
             .OrderByDescending(l => l.NgayTao)
             .ToListAsync();
 
@@ -28,44 +32,106 @@ public class LichHenController : Controller
     [HttpGet]
     public async Task<IActionResult> DatLich(int? bacSiId)
     {
-        await LoadBacSiSelectList(bacSiId);
         var model = new LichHen
         {
             BacSiId = bacSiId ?? 0,
             NgayKham = DateTime.Today.AddDays(1)
         };
-        return View(model);
+
+        if (bacSiId.HasValue && bacSiId.Value > 0)
+        {
+            var bacSi = await _context.BacSis.AsNoTracking().FirstOrDefaultAsync(x => x.Id == bacSiId.Value);
+            model.CoSoYTeId = bacSi?.CoSoYTeId ?? 0;
+        }
+
+        var vm = await BuildDatLichViewModel(model);
+        return View(vm);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DatLich(LichHen model)
+    public async Task<IActionResult> DatLich(DatLichViewModel vm)
     {
+        var model = vm.LichHen;
+
         if (model.BacSiId <= 0)
-            ModelState.AddModelError(nameof(model.BacSiId), "Vui l√≤ng ch·ªçn b√°c sƒ©");
+            ModelState.AddModelError("LichHen.BacSiId", "Vui lÚng ch?n b·c si");
+        if (model.CoSoYTeId <= 0)
+            ModelState.AddModelError("LichHen.CoSoYTeId", "Vui lÚng ch?n co s? kh·m");
+
+        if (model.NgayKham.Date < DateTime.Today)
+            ModelState.AddModelError("LichHen.NgayKham", "Ng‡y kh·m ph?i t? hÙm nay tr? di");
+
+        var trungLich = await _context.LichHens.AnyAsync(l =>
+            l.BacSiId == model.BacSiId &&
+            l.NgayKham.Date == model.NgayKham.Date &&
+            l.GioKham == model.GioKham);
+
+        if (trungLich)
+            ModelState.AddModelError("LichHen.GioKham", "Khung gi? d„ cÛ ngu?i d?t, vui lÚng ch?n gi? kh·c");
 
         if (!ModelState.IsValid)
         {
-            await LoadBacSiSelectList(model.BacSiId);
-            return View(model);
+            vm = await BuildDatLichViewModel(model);
+            return View(vm);
         }
 
         model.NgayTao = DateTime.Now;
-        model.TrangThai = "Ch·ªù x√°c nh·∫≠n";
+        model.TrangThai = "Ch? thanh to·n";
+        model.MaDatLich = $"DLK-{DateTime.Now:yyyyMMddHHmmss}";
+        model.TongTien = 300000;
+
         _context.LichHens.Add(model);
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "ƒê·∫∑t l·ªãch kh√°m th√†nh c√¥ng! Ch√∫ng t√¥i s·∫Ω li√™n h·ªá x√°c nh·∫≠n s·ªõm nh·∫•t.";
-        return RedirectToAction(nameof(Index));
+        var thanhToan = new ThanhToan
+        {
+            LichHenId = model.Id,
+            SoTien = model.TongTien,
+            PhuongThuc = "Ti?n m?t",
+            TrangThai = "Chua thanh to·n",
+            MaGiaoDich = $"PAY-{Guid.NewGuid().ToString("N")[..10].ToUpper()}"
+        };
+
+        _context.ThanhToans.Add(thanhToan);
+        await _context.SaveChangesAsync();
+
+        TempData["Success"] = "–?t l?ch th‡nh cÙng. Vui lÚng ho‡n t?t thanh to·n.";
+        return RedirectToAction("Checkout", "ThanhToan", new { lichHenId = model.Id });
     }
 
-    private async Task LoadBacSiSelectList(int? selectedId)
+    private async Task<DatLichViewModel> BuildDatLichViewModel(LichHen lichHen)
     {
-        var bacSis = await _context.BacSis
-            .OrderBy(b => b.HoTen)
-            .Select(b => new { b.Id, b.HoTen })
+        var coSoOptions = await _context.CoSoYTes
+            .OrderBy(c => c.Ten)
+            .Select(c => new SelectListItem(c.Ten, c.Id.ToString()))
             .ToListAsync();
 
-        ViewBag.BacSiId = new SelectList(bacSis, "Id", "HoTen", selectedId);
+        var bacSiQuery = _context.BacSis.AsNoTracking().AsQueryable();
+        if (lichHen.CoSoYTeId > 0)
+            bacSiQuery = bacSiQuery.Where(b => b.CoSoYTeId == lichHen.CoSoYTeId);
+
+        var bacSiOptions = await bacSiQuery
+            .OrderBy(b => b.HoTen)
+            .Select(b => new SelectListItem(b.HoTen, b.Id.ToString()))
+            .ToListAsync();
+
+        var khungGioDaDat = new HashSet<string>(await _context.LichHens
+            .Where(l => l.BacSiId == lichHen.BacSiId && l.NgayKham.Date == lichHen.NgayKham.Date)
+            .Select(l => l.GioKham)
+            .ToListAsync());
+
+        var gioOptions = KhungGioMacDinh.Select(g => new SelectListItem($"{g}{(khungGioDaDat.Contains(g) ? " (d„ d?t)" : string.Empty)}", g)
+        {
+            Disabled = khungGioDaDat.Contains(g)
+        }).ToList();
+
+        return new DatLichViewModel
+        {
+            LichHen = lichHen,
+            CoSoOptions = coSoOptions,
+            BacSiOptions = bacSiOptions,
+            GioOptions = gioOptions
+        };
     }
 }

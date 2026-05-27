@@ -16,11 +16,14 @@ public class BacSiApiController : ControllerBase
     }
 
     [HttpGet("tim-kiem")]
-    public async Task<IActionResult> TimKiem(string? q)
+    public async Task<IActionResult> TimKiem(string? q, int? coSoYTeId)
     {
         var query = _context.BacSis
             .Include(b => b.CoSoYTe)
             .AsQueryable();
+
+        if (coSoYTeId.HasValue && coSoYTeId.Value > 0)
+            query = query.Where(b => b.CoSoYTeId == coSoYTeId.Value);
 
         if (!string.IsNullOrWhiteSpace(q))
         {
@@ -47,5 +50,17 @@ public class BacSiApiController : ControllerBase
             .ToListAsync();
 
         return Ok(results);
+    }
+
+    [HttpGet("theo-co-so")]
+    public async Task<IActionResult> TheoCoSo(int coSoYTeId)
+    {
+        var doctors = await _context.BacSis
+            .Where(b => b.CoSoYTeId == coSoYTeId)
+            .OrderBy(b => b.HoTen)
+            .Select(b => new { b.Id, b.HoTen })
+            .ToListAsync();
+
+        return Ok(doctors);
     }
 }

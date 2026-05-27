@@ -1,0 +1,37 @@
+@model LichHen
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<section class="bc-hero bc-hero-sm">
+    <div class="container">
+        <h1 class="bc-page-title h3">Thanh toán l?ch khám</h1>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container col-lg-7">
+        <div class="bc-card p-4">
+            <h5 class="mb-3">Thông tin l?ch h?n</h5>
+            <p class="mb-1"><strong>Mã d?t l?ch:</strong> @Model.MaDatLich</p>
+            <p class="mb-1"><strong>Bác si:</strong> @(Model.BacSi?.HoTen ?? "-")</p>
+            <p class="mb-1"><strong>Co s?:</strong> @(Model.CoSoYTe?.Ten ?? "-")</p>
+            <p class="mb-3"><strong>Ngày khám:</strong> @Model.NgayKham.ToString("dd/MM/yyyy") - @Model.GioKham</p>
+
+            <h4 class="text-danger mb-4">T?ng thanh toán: @Model.TongTien.ToString("N0") VND</h4>
+
+            <form asp-action="Checkout" method="post">
+                <input type="hidden" name="lichHenId" value="@Model.Id" />
+                <div class="mb-3">
+                    <label class="form-label">Ch?n phuong th?c</label>
+                    <select class="form-select" name="phuongThuc" required>
+                        <option value="Ti?n m?t">Ti?n m?t t?i phòng khám</option>
+                        <option value="Chuy?n kho?n">Chuy?n kho?n ngân hàng</option>
+                        <option value="Ví di?n t?">Ví di?n t?</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-bc-primary w-100">Xác nh?n thanh toán</button>
+            </form>
+        </div>
+    </div>
+</section>

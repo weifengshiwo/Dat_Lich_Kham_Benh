@@ -148,10 +148,8 @@ D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\rj
 D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\scopedcss\bundle\DatLichKhamBenh.styles.css
 D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\scopedcss\projectbundle\DatLichKhamBenh.bundle.scp.css
-D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\compressed\mf82nyzpmq-{0}-bomvalvheq-bomvalvheq.gz
 D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\compressed\pp0160l51b-{0}-ud401r2vzq-ud401r2vzq.gz
 D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\compressed\7a2ihb76dr-{0}-61n19gt1b8-61n19gt1b8.gz
-D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\compressed\vy5ckaw19g-{0}-m9gx465v56-m9gx465v56.gz
 D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\compressed\wcjpp2qyq3-{0}-bqjiyaj88i-bqjiyaj88i.gz
 D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\compressed\iuk423vsbt-{0}-c2jlpeoesf-c2jlpeoesf.gz
 D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\compressed\rpl5cqptzl-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -224,4 +222,6 @@ D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\re
 D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\DatLichKhamBenh.pdb
 D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\DatLichKhamBenh.genruntimeconfig.cache
 D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\ref\DatLichKhamBenh.dll
+D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\compressed\vy5ckaw19g-{0}-ft151ichgh-ft151ichgh.gz
+D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\compressed\mf82nyzpmq-{0}-ry5blcj9im-ry5blcj9im.gz
 D:\Web_cua_tui\Kham_Benh\Dat_Lich_Kham_Benh\DatLichKhamBenh\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
