@@ -3,10 +3,14 @@
     "",
     "\\DatLichKhamBenh",
     "\\DatLichKhamBenh\\Controllers",
-    "\\DatLichKhamBenh\\Data",
+    "\\DatLichKhamBenh\\Controllers\\Api",
     "\\DatLichKhamBenh\\Models",
-    "\\DatLichKhamBenh\\Properties"
+    "\\DatLichKhamBenh\\obj",
+    "\\DatLichKhamBenh\\obj\\Debug",
+    "\\DatLichKhamBenh\\Properties",
+    "\\DatLichKhamBenh\\Views",
+    "\\DatLichKhamBenh\\Views\\BacSi"
   ],
-  "SelectedNode": "\\DatLichKhamBenh\\appsettings.Development.json",
+  "SelectedNode": "\\DatLichKhamBenh\\Properties\\launchSettings.json",
   "PreviewInSolutionExplorer": false
 }

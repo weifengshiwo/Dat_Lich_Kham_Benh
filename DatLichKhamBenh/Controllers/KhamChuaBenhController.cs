@@ -16,16 +16,18 @@ public class KhamChuaBenhController : Controller
 
     public async Task<IActionResult> BacSiKhamRang(string? q)
     {
-        var chuyenKhoa = await _context.ChuyenKhoas
+        // Use the DbSet property name defined in ApplicationDbContext (ChuyenKhoa)
+        var chuyenKhoa = await _context.ChuyenKhoa
             .FirstOrDefaultAsync(c => c.Slug == "bac-si-kham-rang");
 
         if (chuyenKhoa == null)
             return NotFound();
 
-        var coSoQuery = _context.CoSoYTes
+        // Build IQueryable filters first (do not await until materializing with ToListAsync)
+        var coSoQuery = _context.CoSoYTe
             .Where(c => c.ChuyenKhoaId == chuyenKhoa.Id);
 
-        var bacSiQuery = _context.BacSis
+        var bacSiQuery = _context.BacSi
             .Include(b => b.CoSoYTe)
             .Where(b => b.ChuyenKhoaId == chuyenKhoa.Id);
 

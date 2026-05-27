@@ -1,6 +1,6 @@
 # Đặt lịch khám bệnh – BookingCare (CMP175)
 
-Ứng dụng web đặt lịch khám bệnh mô phỏng giao diện [BookingCare – Bác sĩ khám răng](https://bookingcare.vn/kham-chua-benh/bac-si-kham-rang--i682), xây dựng theo chương trình **CMP175 – Lập trình Web** (HUTECH).
+Ứng dụng web đặt lịch khám bệnh mô phỏng giao diện [BookingCare – Bác sĩ khám răng]
 
 ## Công nghệ (theo học phần)
 

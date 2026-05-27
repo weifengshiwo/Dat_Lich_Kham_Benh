@@ -1,4 +1,7 @@
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace DatLichKhamBenh.Models;
+
 
 public class ChuyenKhoa
 {

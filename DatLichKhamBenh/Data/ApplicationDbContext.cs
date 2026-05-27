@@ -10,16 +10,18 @@ public class ApplicationDbContext : DbContext
     {
     }
 
-    public DbSet<ChuyenKhoa> ChuyenKhoas => Set<ChuyenKhoa>();
-    public DbSet<CoSoYTe> CoSoYTes => Set<CoSoYTe>();
-    public DbSet<BacSi> BacSis => Set<BacSi>();
-    public DbSet<LichHen> LichHens => Set<LichHen>();
-    public DbSet<ThanhToan> ThanhToans => Set<ThanhToan>();
-    public DbSet<TinNhanHoTro> TinNhanHoTros => Set<TinNhanHoTro>();
+    public DbSet<ChuyenKhoa> ChuyenKhoa => Set<ChuyenKhoa>();
+    public DbSet<CoSoYTe> CoSoYTe => Set<CoSoYTe>();
+    public DbSet<BacSi> BacSi => Set<BacSi>();
+    public DbSet<LichHen> LichHen => Set<LichHen>();
+    public DbSet<ThanhToan> ThanhToan => Set<ThanhToan>();
+    public DbSet<TinNhanHoTro> TinNhanHoTro => Set<TinNhanHoTro>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<ChuyenKhoa>().ToTable("ChuyenKhoa");
 
         modelBuilder.Entity<BacSi>()
             .HasOne(b => b.ChuyenKhoa)

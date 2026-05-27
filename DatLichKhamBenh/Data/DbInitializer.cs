@@ -1,4 +1,4 @@
-using DatLichKhamBenh.Models;
+Ôªøusing DatLichKhamBenh.Models;
 
 namespace DatLichKhamBenh.Data;
 
@@ -13,27 +13,27 @@ public static class DbInitializer
 
         var nhaKhoa = new ChuyenKhoa
         {
-            Ten = "B·c si kh·m rang",
+            Ten = "B√°c si kh√°m rang",
             Slug = "bac-si-kham-rang",
-            MoTa = "Danh s·ch b·c si v‡ co s? nha khoa uy tÌn gi˙p b?nh nh‚n d?t l?ch tru?c v‡ kh·m hi?u qu?."
+            MoTa = "Danh s√°ch b√°c si v√† co s? nha khoa uy t√≠n gi√∫p b?nh nh√¢n d?t l?ch tru?c v√† kh√°m hi?u qu?."
         };
         context.ChuyenKhoas.Add(nhaKhoa);
         context.SaveChanges();
 
         var coSo1 = new CoSoYTe
         {
-            Ten = "Nha khoa Th?m m? CÙng ngh? cao VNES",
-            MoTa = "–?i ngu b·c si gi‡u kinh nghi?m, trang thi?t b? hi?n d?i theo tiÍu chu?n ch‚u ¬u.",
-            DiaChi = "H‡ N?i",
+            Ten = "Nha khoa Th?m m? C√¥ng ngh? cao VNES",
+            MoTa = "√ê?i ngu b√°c si gi√†u kinh nghi?m, trang thi?t b? hi?n d?i theo ti√™u chu?n ch√¢u √Çu.",
+            DiaChi = "H√† N?i",
             HinhAnh = "/images/clinic-vnes.svg",
             ChuyenKhoaId = nhaKhoa.Id
         };
 
         var coSo2 = new CoSoYTe
         {
-            Ten = "Nha khoa Minh Ch‚u",
-            MoTa = "ChuyÍn s‚u ch?nh nha, implant v‡ ph?c hÏnh th?m m? v?i h? th?ng vÙ tr˘ng chu?n.",
-            DiaChi = "TP. H? ChÌ Minh",
+            Ten = "Nha khoa Minh Ch√¢u",
+            MoTa = "Chuy√™n s√¢u ch·ªânh nha, implant v√† ph?c h√¨nh th?m m? v?i h? th?ng v√¥ tr√πng chu?n.",
+            DiaChi = "TP. H? Ch√≠ Minh",
             HinhAnh = "/images/clinic-minhchau.svg",
             ChuyenKhoaId = nhaKhoa.Id
         };
@@ -43,12 +43,12 @@ public static class DbInitializer
 
         var bacSis = new List<BacSi>
         {
-            new() { HoTen = "B·c si H?a Th? Xu‚n", MoTa = "Nhi?u nam kinh nghi?m linh v?c nha khoa, t?ng tu nghi?p t?i –‡i Loan.", DoTuoiKham = "7 - 40 tu?i", ChuyenKhoaId = nhaKhoa.Id, CoSoYTeId = coSo1.Id },
-            new() { HoTen = "B·c si –? H?i –ang", MoTa = "Hon 15 nam kinh nghi?m di?u tr? nha khoa t?ng qu·t v‡ th?m m?.", DoTuoiKham = "T? 2 tu?i", ChuyenKhoaId = nhaKhoa.Id, CoSoYTeId = coSo1.Id },
-            new() { HoTen = "ThS. BS B˘i Danh Luu", HocVi = "ThS. BS", MoTa = "ChuyÍn s‚u c?y ghÈp implant v‡ rang s? th?m m?.", ChuyenKhoaId = nhaKhoa.Id, CoSoYTeId = coSo2.Id },
-            new() { HoTen = "B·c si Nguy?n Qu?c ¡i", MoTa = "Hon 20 nam kinh nghi?m kh·m v‡ di?u tr? nha khoa.", ChuyenKhoaId = nhaKhoa.Id, CoSoYTeId = coSo2.Id },
-            new() { HoTen = "B·c si Tr?n Th? Lan Phuong", MoTa = "ChuyÍn gia ph?c hÏnh v‡ nha khoa tr? em.", ChuyenKhoaId = nhaKhoa.Id, CoSoYTeId = coSo2.Id },
-            new() { HoTen = "BSCKI L‚m Van Vu?ng", HocVi = "BSCKI", MoTa = "ChuyÍn ch?nh nha ni?ng rang v‡ c?y ghÈp implant.", ChuyenKhoaId = nhaKhoa.Id, CoSoYTeId = coSo2.Id }
+            new() { HoTen = "B√°c si H?a Th? Xu√¢n", MoTa = "Nhi?u nam kinh nghi?m linh v?c nha khoa, t?ng tu nghi?p t?i √ê√†i Loan.", DoTuoiKham = "7 - 40 tu?i", ChuyenKhoaId = nhaKhoa.Id, CoSoYTeId = coSo1.Id },
+            new() { HoTen = "B√°c si √ê? H?i √êang", MoTa = "Hon 15 nam kinh nghi?m di?u tr? nha khoa t?ng qu√°t v√† th?m m?.", DoTuoiKham = "T? 2 tu?i", ChuyenKhoaId = nhaKhoa.Id, CoSoYTeId = coSo1.Id },
+            new() { HoTen = "ThS. BS B√πi Danh Luu", HocVi = "ThS. BS", MoTa = "Chuy√™n s√¢u c?y gh√©p implant v√† rang s? th?m m?.", ChuyenKhoaId = nhaKhoa.Id, CoSoYTeId = coSo2.Id },
+            new() { HoTen = "B√°c si Nguy?n Qu?c √Åi", MoTa = "Hon 20 nam kinh nghi?m kh√°m v√† di?u tr? nha khoa.", ChuyenKhoaId = nhaKhoa.Id, CoSoYTeId = coSo2.Id },
+            new() { HoTen = "B√°c si Tr?n Th? Lan Phuong", MoTa = "Chuy√™n gia ph?c h√¨nh v√† nha khoa tr? em.", ChuyenKhoaId = nhaKhoa.Id, CoSoYTeId = coSo2.Id },
+            new() { HoTen = "BSCKI L√¢m Van Vu?ng", HocVi = "BSCKI", MoTa = "Chuy√™n ch?nh nha ni?ng rang v√† c?y gh√©p implant.", ChuyenKhoaId = nhaKhoa.Id, CoSoYTeId = coSo2.Id }
         };
 
         context.BacSis.AddRange(bacSis);

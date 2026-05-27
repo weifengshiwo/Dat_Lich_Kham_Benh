@@ -1,4 +1,4 @@
-using DatLichKhamBenh.Data;
+﻿using DatLichKhamBenh.Data;
 using DatLichKhamBenh.Models;
 using DatLichKhamBenh.ViewModels;
 using Microsoft.AspNetCore.Mvc;
@@ -55,12 +55,12 @@ public class LichHenController : Controller
         var model = vm.LichHen;
 
         if (model.BacSiId <= 0)
-            ModelState.AddModelError("LichHen.BacSiId", "Vui l�ng ch?n b�c si");
+            ModelState.AddModelError("LichHen.BacSiId", "Vui lòng chọn bác si");
         if (model.CoSoYTeId <= 0)
-            ModelState.AddModelError("LichHen.CoSoYTeId", "Vui l�ng ch?n co s? kh�m");
+            ModelState.AddModelError("LichHen.CoSoYTeId", "Vui lòng chọn cơ sở khám");
 
         if (model.NgayKham.Date < DateTime.Today)
-            ModelState.AddModelError("LichHen.NgayKham", "Ng�y kh�m ph?i t? h�m nay tr? di");
+            ModelState.AddModelError("LichHen.NgayKham", "Ngày khám phải từ hôm nay trở đi");
 
         var trungLich = await _context.LichHens.AnyAsync(l =>
             l.BacSiId == model.BacSiId &&
@@ -68,7 +68,7 @@ public class LichHenController : Controller
             l.GioKham == model.GioKham);
 
         if (trungLich)
-            ModelState.AddModelError("LichHen.GioKham", "Khung gi? d� c� ngu?i d?t, vui l�ng ch?n gi? kh�c");
+            ModelState.AddModelError("LichHen.GioKham", "Khung giờ đã có người đặt, vui lòng chọn giờ khác");
 
         if (!ModelState.IsValid)
         {
@@ -77,7 +77,7 @@ public class LichHenController : Controller
         }
 
         model.NgayTao = DateTime.Now;
-        model.TrangThai = "Ch? thanh to�n";
+        model.TrangThai = "Chờ thanh toán";
         model.MaDatLich = $"DLK-{DateTime.Now:yyyyMMddHHmmss}";
         model.TongTien = 300000;
 
@@ -88,15 +88,15 @@ public class LichHenController : Controller
         {
             LichHenId = model.Id,
             SoTien = model.TongTien,
-            PhuongThuc = "Ti?n m?t",
-            TrangThai = "Chua thanh to�n",
+            PhuongThuc = "Tiền mặt",
+            TrangThai = "Chưa thanh toán",
             MaGiaoDich = $"PAY-{Guid.NewGuid().ToString("N")[..10].ToUpper()}"
         };
 
         _context.ThanhToans.Add(thanhToan);
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "�?t l?ch th�nh c�ng. Vui l�ng ho�n t?t thanh to�n.";
+        TempData["Success"] = "Ðặt lịch thành công. Vui lòng hoàn tất thanh toán.";
         return RedirectToAction("Checkout", "ThanhToan", new { lichHenId = model.Id });
     }
 
@@ -121,7 +121,7 @@ public class LichHenController : Controller
             .Select(l => l.GioKham)
             .ToListAsync());
 
-        var gioOptions = KhungGioMacDinh.Select(g => new SelectListItem($"{g}{(khungGioDaDat.Contains(g) ? " (d� d?t)" : string.Empty)}", g)
+        var gioOptions = KhungGioMacDinh.Select(g => new SelectListItem($"{g}{(khungGioDaDat.Contains(g) ? " (Đã đặt)" : string.Empty)}", g)
         {
             Disabled = khungGioDaDat.Contains(g)
         }).ToList();

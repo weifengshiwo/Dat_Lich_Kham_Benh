@@ -1,4 +1,4 @@
-using DatLichKhamBenh.Data;
+Ôªøusing DatLichKhamBenh.Data;
 using DatLichKhamBenh.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -40,14 +40,14 @@ public class ThanhToanController : Controller
             return NotFound();
 
         thanhToan.PhuongThuc = phuongThuc;
-        thanhToan.TrangThai = "–„ thanh to·n";
+        thanhToan.TrangThai = "√ê√£ thanh to√°n";
         thanhToan.NgayThanhToan = DateTime.Now;
 
-        lichHen.TrangThai = "–„ x·c nh?n";
+        lichHen.TrangThai = "√ê√£ x√°c nh·∫≠n";
 
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = $"Thanh to·n th‡nh cÙng qua {phuongThuc}.";
+        TempData["Success"] = $"Thanh to√°n th√†nh c√¥ng qua {phuongThuc}.";
         return RedirectToAction("Index", "LichHen");
     }
 }

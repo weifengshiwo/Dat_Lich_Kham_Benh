@@ -31,6 +31,14 @@ build_property._RazorSourceGeneratorDebug =
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
+[D:/Web_cua_tui/Kham_Benh/Dat_Lich_Kham_Benh/DatLichKhamBenh/Views/BacSi/ChiTiet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFjU2lcQ2hpVGlldC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Web_cua_tui/Kham_Benh/Dat_Lich_Kham_Benh/DatLichKhamBenh/Views/Home/Faq.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxGYXEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/Web_cua_tui/Kham_Benh/Dat_Lich_Kham_Benh/DatLichKhamBenh/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -39,12 +47,36 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/Web_cua_tui/Kham_Benh/Dat_Lich_Kham_Benh/DatLichKhamBenh/Views/KhamChuaBenh/BacSiKhamRang.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2hhbUNodWFCZW5oXEJhY1NpS2hhbVJhbmcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Web_cua_tui/Kham_Benh/Dat_Lich_Kham_Benh/DatLichKhamBenh/Views/LichHen/DatLich.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljaEhlblxEYXRMaWNoLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Web_cua_tui/Kham_Benh/Dat_Lich_Kham_Benh/DatLichKhamBenh/Views/LichHen/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljaEhlblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/Web_cua_tui/Kham_Benh/Dat_Lich_Kham_Benh/DatLichKhamBenh/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/Web_cua_tui/Kham_Benh/Dat_Lich_Kham_Benh/DatLichKhamBenh/Views/Shared/_ClinicCard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9DbGluaWNDYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Web_cua_tui/Kham_Benh/Dat_Lich_Kham_Benh/DatLichKhamBenh/Views/Shared/_DoctorCard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Eb2N0b3JDYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/Web_cua_tui/Kham_Benh/Dat_Lich_Kham_Benh/DatLichKhamBenh/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Web_cua_tui/Kham_Benh/Dat_Lich_Kham_Benh/DatLichKhamBenh/Views/ThanhToan/Checkout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGhhbmhUb2FuXENoZWNrb3V0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/Web_cua_tui/Kham_Benh/Dat_Lich_Kham_Benh/DatLichKhamBenh/Views/_ViewImports.cshtml]
